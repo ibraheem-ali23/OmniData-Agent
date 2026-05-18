@@ -55,9 +55,13 @@ Bash
 streamlit run agentic_rag.py --server.maxMessageSize 1024
 
 
-Verification & Evaluation Examples
-Metadata Check: What are the columns and features available in the uploaded dataset? -> Extracts tabular schemas instantaneously.
+Verification & Evaluation Examples :
+Metadata Check: 
+    What are the columns and features available in the uploaded dataset? -> Extracts tabular schemas instantaneously.
 
-Deep RAG Lookup: Search for a patient with cholesterol higher than 250... -> Triggers vector tools for precise lookup.
+Deep RAG Lookup:
+    Search for a patient with cholesterol higher than 250... -> Triggers vector tools for precise lookup.
+TO make a check on pdf :
+    Based on the uploaded PDF, explain what is the main purpose of building an AI Agent.
 
 General QA: مين كسب كاس العالم 2022؟ -> Routes seamlessly to baseline LLM knowledge without hitting the database.

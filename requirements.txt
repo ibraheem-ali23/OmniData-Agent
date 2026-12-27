@@ -1,15 +1,15 @@
-# Tested with Python 3.14
-chromadb~=1.5
-duckdb~=2.0
-groq>=0.37,<2
-langchain~=1.3
-langchain-core~=1.4
-langchain-groq~=1.1
-langchain-text-splitters~=1.1
-langgraph~=1.2
-openpyxl~=3.1
-pandas>=2.3,<4
-pypdf~=6.11
-python-dotenv~=1.2
-sentence-transformers~=5.5
-streamlit~=1.57
+# The versions the tests and the benchmark ran with
+chromadb==1.5.9
+duckdb==2.0.1
+groq==0.37.1
+langchain==1.3.1
+langchain-core==1.4.0
+langchain-groq==1.1.2
+langchain-text-splitters==1.1.2
+langgraph==1.2.0
+openpyxl==3.1.5
+pandas==3.0.3
+pypdf==6.11.0
+python-dotenv==1.2.2
+sentence-transformers==5.5.0
+streamlit==1.57.0

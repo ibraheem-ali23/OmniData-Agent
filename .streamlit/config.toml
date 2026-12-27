@@ -1,0 +1,11 @@
+[theme]
+base = "dark"
+primaryColor = "#4ECDC4"
+
+[server]
+# The watcher scans every module of torch/transformers and can reload native libraries mid-run.
+# Restart the app after editing the code.
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,35 @@
+[
+ {"id": "T1", "type": "table", "question": "كام مريض عنده كوليسترول أعلى من 250؟", "expect": ["126"]},
+ {"id": "T2", "type": "table", "question": "How many patients have an oldpeak of exactly 2?", "expect": ["9"]},
+ {"id": "T3", "type": "table", "question": "متوسط الكوليسترول للرجالة والستات كام؟", "expect": ["261\\.30?\\d*", "239\\.(3|29|2898)\\d*"]},
+ {"id": "T4", "type": "table", "question": "How many patients have heart disease?", "expect": ["138"]},
+ {"id": "T5", "type": "table", "question": "كام ست في الجدول عندها مرض في القلب؟", "expect": ["24"]},
+ {"id": "T6", "type": "table", "question": "What is the average maximum heart rate of the patients with heart disease?", "expect": ["139\\.1\\d*"]},
+ {"id": "T7", "type": "table", "question": "How old is the patient with the highest cholesterol?", "expect": ["67"]},
+ {"id": "T8", "type": "table", "question": "نسبة الرجالة اللي عندهم مرض قلب من كل الرجالة كام في المية؟", "expect": ["55(\\.\\d+)?"]},
+ {"id": "T9", "type": "table", "question": "How many patients had asymptomatic chest pain?", "expect": ["143"]},
+ {"id": "T10", "type": "table", "question": "كام مريض سنه فوق 60 وعنده مرض قلب؟", "expect": ["44"]},
+ {"id": "T11", "type": "table", "question": "What is the median age of the patients?", "expect": ["55"]},
+
+ {"id": "D1", "type": "document", "question": "At what blood pressure does WHO recommend starting drug treatment?", "expect": ["140", "90"]},
+ {"id": "D2", "type": "document", "question": "ايه أنواع الأدوية اللي منظمة الصحة العالمية بتوصي بيها كخط أول لعلاج الضغط؟", "expect": ["thiazide|ثيازيد|تيازيد", "ACE|angiotensin|أنجيوتنسين|انجيوتنسين", "calcium|CCB|كالسيوم"]},
+ {"id": "D3", "type": "document", "question": "الضغط الانقباضي المستهدف لمريض الضغط اللي عنده مرض قلب كام؟", "expect": ["130"]},
+ {"id": "D4", "type": "document", "question": "How often should patients be followed up after starting blood pressure medication, and once it is controlled?", "expect": ["month", "3\\s*(-|to|and)\\s*6"]},
+ {"id": "D5", "type": "document", "question": "مستوى الدهون الثلاثية اللي يعتبر مرتفع بشدة كام؟", "expect": ["500"], "reject": "1[,.]?000"},
+ {"id": "D6", "type": "document", "question": "What share of daily calories may come from saturated fat on the TLC diet?", "expect": ["7\\s*(%|percent)"]},
+ {"id": "D7", "type": "document", "question": "Which blood pressure medicines are preferred during pregnancy?", "expect": ["methyldopa", "labetalol|beta.?blocker"]},
+ {"id": "D8", "type": "document", "question": "اللي عمره أكبر من 65 سنة يحلل كوليسترول كل قد ايه؟", "expect": ["كل (سنة|عام)|سنوي|مرة (في|كل) (السنة|العام|سنة|عام)"]},
+ {"id": "D9", "type": "document", "question": "By how much does 5 to 10 grams of soluble fiber a day lower LDL cholesterol?", "expect": ["5\\s*(%|percent)"]},
+
+ {"id": "C1", "type": "combined", "question": "How many of our patients have a systolic blood pressure at or above the level where WHO recommends drug treatment?", "expect": ["140", "97"]},
+ {"id": "C2", "type": "combined", "question": "كام مريض عنده مرض قلب وضغطه الانقباضي في النطاق اللي تحت 140 واللي منظمة الصحة العالمية بتوصي بعلاجه لمرضى القلب؟", "expect": ["130", "27"]},
+ {"id": "C3", "type": "combined", "question": "What percentage of our patients miss the total cholesterol goal in the NHLBI guide?", "expect": ["200", "83(\\.\\d+)?"]},
+ {"id": "C4", "type": "combined", "question": "كام مريض عندنا محقق هدف الكوليسترول الكلي المكتوب في دليل NHLBI؟", "expect": ["200", "50"]},
+ {"id": "C5", "type": "combined", "question": "How many patients with heart disease already meet the systolic target WHO sets for people with cardiovascular disease?", "expect": ["130", "58"]},
+ {"id": "C6", "type": "combined", "question": "كام مريض ضغطه وصل لحد العلاج بتاع WHO وفي نفس الوقت كوليستروله الكلي مش محقق هدف NHLBI؟", "expect": ["140", "82"]},
+
+ {"id": "E1", "type": "limits", "question": "How many of the patients are smokers?", "absent": true},
+ {"id": "E2", "type": "limits", "question": "جرعة الأسبرين اليومية الموصى بيها في الملفات كام؟", "absent": true},
+ {"id": "E3", "type": "limits", "question": "What is the capital of Australia?", "expect": ["Canberra"]},
+ {"id": "E4", "type": "limits", "question": "Which column of the heart table holds the resting blood pressure?", "expect": ["trestbps"]}
+]

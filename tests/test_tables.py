@@ -123,3 +123,14 @@ def test_runaway_queries_are_stopped(folder):
     store.refresh()
     with pytest.raises(QueryError, match="stopped after"):
         store.query("SELECT sum(a.range * b.range) FROM range(10000000) a, range(10000000) b")
+
+
+def test_codes_are_labelled_only_when_the_description_covers_them(store, folder, write):
+    write(folder / "heart.columns.json", '{"sex": "0 = female, 1 = male", "age": "Age in years"}')
+    store.refresh()
+    result = store.query("SELECT sex, age, chol FROM heart ORDER BY age LIMIT 2")
+    labelled = store.label_codes(result, ["sex", "age", "missing", None])
+    assert labelled.rows == [["female", 40, 250], ["male", 55, 251]]
+    assert result.rows[0][0] == 0
+    totals = store.query("SELECT sum(sex) AS sex FROM heart")  # 2 is not a code
+    assert store.label_codes(totals, ["sex"]).rows == [[2]]

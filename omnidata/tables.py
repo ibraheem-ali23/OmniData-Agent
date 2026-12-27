@@ -7,7 +7,7 @@ descriptions. The agent sees them, so it does not have to guess what a code mean
 import json
 import re
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import duckdb
@@ -40,6 +40,11 @@ class Column:
     name: str
     type: str
     description: str = ""
+
+    @property
+    def labels(self) -> dict[str, str]:
+        """Read codes from the description: "0 = female, 1 = male"."""
+        return dict(re.findall(r"(-?\d+) = ([^,;]+)", self.description))
 
 
 @dataclass(frozen=True)
@@ -147,6 +152,30 @@ class TableStore:
             rows=[[_plain(value) for value in row] for row in rows[:limit]],
             truncated=len(rows) > limit,
         )
+
+    def label_codes(self, result: QueryResult, names: list[str | None]) -> QueryResult:
+        """Replace the codes in these result columns with the labels from the descriptions."""
+        rows = [list(row) for row in result.rows]
+        for name in names:
+            position = result.columns.index(name) if name in result.columns else None
+            known = {
+                tuple(column.labels.items())
+                for table in self.tables
+                for column in table.columns
+                if column.name == name and column.labels
+            }
+            if position is None or len(known) != 1:
+                continue
+            labels = dict(known.pop())
+            codes = [_code(row[position]) for row in rows]
+            if all(code in labels for code in codes):
+                for row, code in zip(rows, codes, strict=True):
+                    row[position] = labels[code]
+        return replace(result, rows=rows)
+
+
+def _code(value) -> str:
+    return f"{value:g}" if isinstance(value, float) else str(value)
 
 
 def _plain(value):

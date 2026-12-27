@@ -5,7 +5,7 @@ appear in the evidence. If something is untraceable, the agent gets one chance t
 """
 
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, field
 
 from langchain.agents import create_agent
@@ -88,14 +88,26 @@ class OmniDataAgent:
         self.tables.refresh()
         self.pdfs.refresh()
 
-    def ask(self, question: str, thread_id: str) -> Answer:
-        """Answer a question; calls with the same thread_id share one conversation."""
+    def ask(
+        self, question: str, thread_id: str, on_step: Callable[[Step], None] | None = None
+    ) -> Answer:
+        """Answer a question; calls with the same thread_id share one conversation.
+
+        on_step is called as each tool call starts, and with the tool "check" when a draft is
+        sent back for correction. Its steps have no evidence yet.
+        """
         self.refresh()
-        state = self._graph.invoke(
+        messages, reported = [], set()
+        for state in self._graph.stream(
             {"messages": [HumanMessage(question)]},
             {"configurable": {"thread_id": thread_id}, "recursion_limit": MAX_STEPS},
-        )
-        messages = state["messages"]
+            stream_mode="values",
+        ):
+            messages = state["messages"]
+            if on_step and messages[-1].id not in reported:
+                reported.add(messages[-1].id)
+                for step in _started(messages[-1]):
+                    on_step(step)
         turn = recent_turns(messages, 1)
         return Answer(
             text=messages[-1].text,
@@ -222,6 +234,8 @@ def _build_tools(tables: TableStore, pdfs: PdfIndex) -> list:
         """
         try:
             result = tables.query(sql, max_rows=MAX_POINTS)
+            # Readable axes must not depend on the model remembering to write a CASE.
+            result = tables.label_codes(result, [series, None if kind == "scatter" else x])
             chart = Chart(kind=kind, title=title, x=x, y=y, series=series or None, data=result)
         except (QueryError, ChartError) as exc:
             return f"ERROR: {exc}", None
@@ -231,14 +245,21 @@ def _build_tools(tables: TableStore, pdfs: PdfIndex) -> list:
     return [query_tables, search_documents, create_chart]
 
 
+def _started(message: AnyMessage) -> list[Step]:
+    if _is_check(message):
+        return [Step("check", "", None)]
+    calls = message.tool_calls if isinstance(message, AIMessage) else []
+    return [Step(call["name"], _query(call), None) for call in calls]
+
+
+def _query(call: dict) -> str:
+    return str(call["args"].get("sql") or call["args"].get("query") or "")
+
+
 def _steps(turn: Sequence[AnyMessage]) -> list[Step]:
     evidence = {m.tool_call_id: m.artifact for m in turn if isinstance(m, ToolMessage)}
     return [
-        Step(
-            tool=call["name"],
-            query=str(call["args"].get("sql") or call["args"].get("query") or ""),
-            evidence=_to_evidence(call["name"], evidence.get(call["id"])),
-        )
+        Step(call["name"], _query(call), _to_evidence(call["name"], evidence.get(call["id"])))
         for message in turn
         if isinstance(message, AIMessage)
         for call in message.tool_calls

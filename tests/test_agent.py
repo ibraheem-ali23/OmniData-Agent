@@ -56,6 +56,17 @@ def test_failed_sql_goes_back_to_the_model_and_evidence_is_returned(make_agent):
     assert (answer.steps[1].query, answer.steps[1].evidence.frame["n"][0]) == (good, 2)
 
 
+def test_steps_are_reported_while_the_agent_works(make_agent):
+    agent, _ = make_agent(
+        call("query_tables", sql="SELECT count(*) AS n FROM heart WHERE chol > 250"),
+        AIMessage("There are 99."),
+        AIMessage("There are 2."),
+    )
+    seen = []
+    agent.ask("How many?", "t", on_step=lambda step: seen.append(step.tool))
+    assert seen == ["query_tables", "check"]
+
+
 def test_every_sql_type_survives_the_conversation_memory(make_agent):
     sql = "SELECT DATE '2026-01-31' AS d, 1.50::DECIMAL(4,2) AS x, 2::HUGEINT ** 100 AS f, "
     sql += "170141183460469231731687303715884105727::HUGEINT AS big, [1, 2] AS items, NULL AS n"
@@ -145,6 +156,15 @@ def test_chart_errors_go_back_to_the_model(make_agent):
     assert "Not in the query result" in model.requests[1][-1].content
     assert answer.steps[0].evidence is None
     assert answer.steps[1].evidence.draw().to_dict()["mark"]["type"] == "bar"
+
+
+def test_chart_shows_labels_instead_of_codes(make_agent, folder, write):
+    write(folder / "heart.columns.json", '{"sex": "0 = female, 1 = male"}')
+    sql = "SELECT sex, avg(chol) AS chol FROM heart GROUP BY sex ORDER BY sex"
+    ask = call("create_chart", sql=sql, kind="bar", x="sex", y="chol", title="Cholesterol")
+    agent, _ = make_agent(ask, AIMessage("Shown."))
+    chart = agent.ask("Plot cholesterol by sex", "t").steps[0].evidence
+    assert chart.data.rows == [["female", 215], ["male", 275.5]]
 
 
 def test_recent_turns_never_splits_a_tool_call_from_its_result():

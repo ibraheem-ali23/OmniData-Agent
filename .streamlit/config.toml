@@ -1,6 +1,25 @@
 [theme]
 base = "dark"
-primaryColor = "#4ECDC4"
+primaryColor = "#4ecdc4"
+backgroundColor = "#0c1419"
+secondaryBackgroundColor = "#131f26"
+codeBackgroundColor = "#101a20"
+textColor = "#e6eef0"
+linkColor = "#4ecdc4"
+borderColor = "#22333d"
+showWidgetBorder = true
+baseRadius = "0.6rem"
+# Both families cover Arabic and Latin. Without a connection the browser uses its own font.
+font = "'IBM Plex Sans Arabic':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "'Readex Pro':https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap, sans-serif"
+headingFontWeights = [600, 600, 500, 500, 500, 500]
+chartCategoricalColors = ["#338ced", "#e76624", "#00a888", "#d28e05"]
+
+[theme.sidebar]
+backgroundColor = "#0f191f"
+
+[client]
+toolbarMode = "minimal"
 
 [server]
 # The watcher scans every module of torch/transformers and can reload native libraries mid-run.

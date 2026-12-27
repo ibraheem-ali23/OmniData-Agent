@@ -6,6 +6,7 @@ and reciprocal rank fusion merges the two rankings.
 
 import hashlib
 import threading
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -123,6 +124,11 @@ class PdfIndex:
         """Names of the PDFs that can actually be searched."""
         names = [name for name, *_ in self._fingerprint or ()]
         return [name for name in names if name not in self.errors]
+
+    def pages(self) -> dict[str, int]:
+        """How many pages with text each searchable PDF has."""
+        found = {(passage.source, passage.page) for passage in self._passages.values()}
+        return dict(sorted(Counter(source for source, _ in found).items()))
 
     def search(self, query: str, k: int = 5) -> list[Passage]:
         by_meaning = self._rank_by_meaning(query, CANDIDATES)

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="A limit from page 9 of the WHO guideline and the rows of heart.csv lead to one answer: 97 patients">
+  <style>
+    text{font-family:'Segoe UI',system-ui,sans-serif;fill:#e6eef0}
+    .mono{font-family:Consolas,'SF Mono',Menlo,monospace}
+    .dim{fill:#8fa3ad}
+    .flow{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 9;animation:move 1.4s linear infinite}
+    @keyframes move{to{stroke-dashoffset:-32}}
+    @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+  </style>
+  <rect width="640" height="340" rx="16" fill="#0c1419"/>
+  <g>
+    <rect x="20" y="22" width="226" height="134" rx="10" fill="#131f26" stroke="#e0a030" stroke-opacity=".55"/>
+    <text x="36" y="48" font-size="13" font-weight="600" style="fill:#e0a030">WHO guideline.pdf</text>
+    <text x="230" y="48" font-size="12" text-anchor="end" class="dim">p. 9</text>
+    <path d="M36 66h178M36 80h150" stroke="#2c414c" stroke-width="5" stroke-linecap="round"/>
+    <rect x="30" y="92" width="206" height="28" rx="5" fill="#e0a030" fill-opacity=".16"/>
+    <text x="38" y="111" font-size="14">Systolic <tspan font-weight="600">≥ 140 mmHg</tspan></text>
+    <path d="M36 136h164" stroke="#2c414c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="20" y="184" width="226" height="134" rx="10" fill="#131f26" stroke="#4a9df0" stroke-opacity=".55"/>
+    <text x="36" y="210" font-size="13" font-weight="600" style="fill:#4a9df0">heart.csv</text>
+    <text x="230" y="210" font-size="12" text-anchor="end" class="dim">303 rows</text>
+    <g class="mono" font-size="12.5">
+      <g class="dim"><text x="38" y="234" class="mono dim">age</text><text x="98" y="234" class="mono dim">sex</text><text x="158" y="234" class="mono dim">trestbps</text></g>
+      <rect x="30" y="242" width="206" height="21" rx="4" fill="#4a9df0" fill-opacity=".18"/>
+      <text x="38" y="257" class="mono">63</text><text x="98" y="257" class="mono">1</text><text x="158" y="257" class="mono">145</text>
+      <text x="38" y="280" class="mono dim">37</text><text x="98" y="280" class="mono dim">1</text><text x="158" y="280" class="mono dim">130</text>
+      <text x="38" y="302" class="mono dim">41</text><text x="98" y="302" class="mono dim">0</text><text x="158" y="302" class="mono dim">130</text>
+    </g>
+  </g>
+  <path class="flow" stroke="#e0a030" d="M246 89C318 89 306 170 372 170"/>
+  <path class="flow" stroke="#4a9df0" d="M246 251C318 251 306 170 372 170"/>
+  <circle cx="384" cy="170" r="12" fill="#4ecdc4"/>
+  <path d="M378.500 170.500l4 4 7.500-8.500" fill="none" stroke="#0c1419" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="flow" stroke="#4ecdc4" d="M398 170h28"/>
+  <rect x="432" y="98" width="188" height="144" rx="10" fill="#131f26" stroke="#4ecdc4" stroke-opacity=".7"/>
+  <text x="450" y="126" font-size="13" class="dim">Need treatment</text>
+  <text x="449" y="180" font-size="50" font-weight="600">97</text>
+  <text x="512" y="180" font-size="16" class="dim">patients</text>
+  <text x="450" y="218" font-size="13" style="fill:#4ecdc4">Both sources shown</text>
+</svg>
